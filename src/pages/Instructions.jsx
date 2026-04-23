@@ -1,5 +1,6 @@
 import "./Instructions.css";
 
+
 function Instructions({ onNext }) {
   const steps = [
     { icon: "📍", text: "Aproxime-se dos pontos no mapa" },
@@ -7,6 +8,7 @@ function Instructions({ onNext }) {
     { icon: "🎁", text: "Colete pistas escondidas" },
     { icon: "🧩", text: "Organize no inventário" },
     { icon: "🏆", text: "Resolva o enigma final" },
+    { icon: "🔍", text: "Analise tudo com muita atenção" },
   ];
 
   return (

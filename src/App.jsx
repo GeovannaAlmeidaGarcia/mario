@@ -6,18 +6,28 @@ import Game from "./pages/Game";
 function App() {
   const [screen, setScreen] = useState("home");
 
+  // 🔁 Funções de navegação (melhor organização)
+  const goToHome = () => setScreen("home");
+  const goToInstructions = () => setScreen("instructions");
+  const goToGame = () => setScreen("game");
+
   return (
-    <>
+    <div className="app-container">
       {screen === "home" && (
-        <Home onStart={() => setScreen("instructions")} />
+        <Home onStart={goToInstructions} />
       )}
 
       {screen === "instructions" && (
-        <Instructions onNext={() => setScreen("game")} />
+        <Instructions 
+          onNext={goToGame} 
+          onBack={goToHome} 
+        />
       )}
 
-      {screen === "game" && <Game />}
-    </>
+      {screen === "game" && (
+        <Game onExit={goToHome} />
+      )}
+    </div>
   );
 }
 
