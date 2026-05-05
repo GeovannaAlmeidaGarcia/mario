@@ -70,9 +70,7 @@ p {
   font-size: 1.1rem;
   color: #333;
 }
-
-/* botão estilo game */
-button {
+.home button {
   background: linear-gradient(145deg, #ff3c00, #ff7a00);
   color: white;
   border: none;
@@ -89,15 +87,14 @@ button {
   transition: all 0.2s ease;
 }
 
-/* efeito de "apertar botão" */
-button:active {
+.home button:active {
   transform: translateY(3px);
   box-shadow: 
     0 2px 0 #c92e00,
     0 5px 10px rgba(0,0,0,0.3);
 }
 
-button:hover {
+.home button:hover {
   transform: scale(1.08);
 }
 

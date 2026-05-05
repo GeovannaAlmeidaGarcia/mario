@@ -1,9 +1,162 @@
-html, body, #root {
-  height: 100%;
-  margin: 0;
+:root {
+  /*  FUNDO (céu do Mario) */
+  --bg: #5c94fc;
+  --bg2: #87ceeb;
+  --surface: #ffffff;
+
+  /*  TEXTO */
+  --text: #1f1f1f;
+  --muted: #555;
+
+  /*  VERMELHO MARIO */
+  --primary: #e52521;
+  --primary-claro: #ff6b6b;
+  --primary-escuro: #a1120f;
+  --primary-text: #ffffff;
+
+  /*  AMARELO MOEDA */
+  --secundary: #fbd000;
+  --secundary-claro: #ffe566;
+  --secundary-escuro: #c7a600;
+
+  /*  VERDE CANO */
+  --accent-bg: #2ecc71;
+  --accent-text: #ffffff;
+  --accent-border: #1e9e52;
+
+  /*  DETALHES */
+  --ring: #00c3ff;
+
+  /*  BORDAS */
+  --border: #000000;
+  --border2: #2ecc71;
+  --border3: #e52521;
+
+  /*  SOMBRAS */
+  --shadow: rgba(0, 0, 0, 0.2);
+  --hover-shadow: rgba(0, 0, 0, 0.35);
+  --accent-shadow: rgba(46, 204, 113, 0.4);
+
+  /* ESTADOS */
+  --card-locked: #d3d3d3;
+  --solved-border: #2ecc71;
+  --solved-bg: #eafff3;
+
+  --locked-opacity: 0.6;
+
+  /*  BASE */
+  --white: #ffffff;
+
+  /*  STATUS */
+  --error: #e52521;
+  --success: #2ecc71;
 }
 
-body {
-  background: linear-gradient(to bottom, #5c94fc, #87ceeb);
-  background-attachment: fixed;
+*{
+  box-sizing: border-box;
+}
+
+body{
+  margin: 0;
+  color: var(--text);
+  background: var(--bg); 
+  line-height: 1.5;
+}
+/* BASE DO BOTÃO */
+.btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 3px solid #000; /* borda estilo retrô */
+  background: #ffffff;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+/* EFEITO CLIQUE */
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* BOTÃO PRINCIPAL (Confirmar) */
+.btn-primary {
+  background: var(--primary); /* vermelho Mario */
+  color: #fff;
+  border-color: #000;
+}
+
+/*  hover mais escuro */
+.btn-primary:hover {
+  background: var(--primary-escuro);
+}
+
+/* SUCESSO (Avançar) */
+.btn--success {
+  background: var(--accent-bg); /* verde */
+  color: #fff;
+  border-color: #000;
+}
+
+.btn--success:hover {
+  background: #1e9e52;
+}
+
+/* BOTÃO SECUNDÁRIO (Voltar) */
+.btn:not(.btn-primary):not(.btn--success) {
+  background: #fbd000; /* amarelo moeda */
+  color: #000;
+}
+
+.btn:not(.btn-primary):not(.btn--success):hover {
+  background: #c7a600;
+}
+
+main{
+  padding-bottom: 9vh;
+  padding-left: 3vw;
+  padding-right: 3vw;
+}
+
+:focus-visible{
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.visually-hidden{
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+  margin: -1px; 
+}
+input,
+textarea {
+  background-color: var(--white);
+  color: var(--text);
+  border: 2px solid var(--border);
+  padding: 10px;
+  border-radius: 6px;
+  width: 100%;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
 }

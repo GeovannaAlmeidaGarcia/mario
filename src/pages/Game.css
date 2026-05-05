@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* ===== LAYOUT PRINCIPAL ===== */
+.questoes {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+.q-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+
+  background: var(--surface);
+  backdrop-filter: blur(6px);
+  font-family: 'Press Start 2P', cursive;
+
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-height: 100px; 
+}
+
+.q-title {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.q-subtitle {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* ===== PROGRESS ===== */
+.progress {
+  margin: 0.75rem 1rem;
+  position: relative;
+}
+
+/* trilho */
+.progress-track {
+  height: 14px;
+  background: #ffffff;
+  border: 3px solid #000;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* barra */
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #e52521, #ff3c00, #fbd000);
+  transition: width 0.4s ease;
+  position: relative;
+}
+
+/* brilho */
+.progress-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.5),
+    transparent
+  );
+  animation: shine 1.5s infinite;
+}
+
+/* texto */
+.progress-label {
+  margin-top: 6px;
+  font-size: 0.7rem;
+  text-align: right;
+  color: #000;
+  font-weight: bold;
+  font-family: 'Press Start 2P', cursive;
+}
+
+/* animação */
+@keyframes shine {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* ===== GRID DE ÍCONES ===== */
+.icon-grid-container {
+  padding: 1rem;
+}
+
+.icon-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.icon-grid-item {
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== BOTÃO ÍCONE ===== */
+.icon-button {
+  width: 60px;
+  height: 60px;
+  aspect-ratio: 1 / 1;
+
+  border-radius: 12px;
+  border: 2px solid var(--border);
+
+  background: var(--bg);
+  box-shadow: 0 4px 8px var(--shadow);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.icon-button:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 12px var(--hover-shadow);
+}
+
+.icon-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.icon-button--locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.icon-button--solved {
+  border-color: var(--success);
+  background: var(--accent-bg);
+}
+
+.icon-button-img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+/* ===== DIALOG ===== */
+.dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+
+  display: flex;
+  flex-direction: column;
+
+  background: rgba(0,0,0,0.4);
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+
+  padding: 0.75rem 1rem;
+}
+
+.dialog-title {
+  font-size: 1rem;
+}
+
+.dialog-subtitle {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* botão fechar */
+.dialog-close {
+  background: #e52521;
+  color: #fff;
+  border: 3px solid #000;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dialog-close:hover {
+  background: #a1120f;
+}
+
+/* conteúdo */
+.dialog-content {
+  flex: 1;
+  overflow: auto;
+  padding: 1rem;
+}
+
+.dialog-card {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 1rem;
+  border: 1px solid var(--border);
+}
+
+/* ===== FORM ===== */
+.question-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.question-input {
+  padding: 0.6rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.question-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* feedback */
+.question-feedback {
+  font-size: 1rem;
+}
+
+.question-feedback--success {
+  color: var(--success);
+}
+
+.question-feedback--error {
+  color: var(--error);
+}

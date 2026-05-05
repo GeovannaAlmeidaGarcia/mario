@@ -9,42 +9,52 @@
 
   display: flex;
   flex-direction: column;
+  align-items: center; /* centraliza melhor */
   justify-content: center;
+
+  overflow: hidden;
 }
 
+/* título */
 .instructions h2 {
   margin-bottom: 20px;
   font-size: 1.8rem;
 }
 
-/* grid dos cards */
+/* ===== GRID DOS CARDS ===== */
 .cards {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+  justify-content: center;
   gap: 15px;
   margin-bottom: 30px;
+  width: 100%;
 }
 
-/* card */
+/* ===== CARD ===== */
 .card {
   background: rgba(255, 255, 255, 0.9);
   color: black;
 
-  padding: 15px;
-  border-radius: 15px;
+  padding: 12px;
+  border-radius: 12px;
 
   display: flex;
   align-items: center;
   gap: 10px;
 
   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  border: 2px solid #000;
 
   transition: transform 0.2s;
+
+  max-width: 260px;
+  width: 100%;
 }
 
 /* efeito hover */
 .card:hover {
-  transform: scale(1.05);
+  transform: translateY(-5px);
 }
 
 /* ícone */
@@ -52,25 +62,45 @@
   font-size: 1.5rem;
 }
 
-/* botão */
-button {
+/* ===== BOTÃO ===== */
+.instructions button {
   background: #ff3c00;
   border: none;
-  padding: 15px;
+  padding: 12px 20px;
   border-radius: 12px;
   color: white;
   font-size: 1rem;
+  font-weight: bold;
   cursor: pointer;
 
-  transition: 0.3s;
+  box-shadow: 
+    0 4px 0 #c92e00,
+    0 8px 15px rgba(0,0,0,0.3);
+
+  transition: all 0.2s ease;
 }
 
-button:hover {
-  transform: scale(1.1);
+/* hover */
+.instructions button:hover {
+  transform: translateY(-3px);
   background: #ff7a00;
 }
-@media (min-width: 600px) {
+
+/* clique */
+.instructions button:active {
+  transform: translateY(2px);
+  box-shadow: 
+    0 2px 0 #c92e00,
+    0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 600px) {
   .cards {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    max-width: 90%;
   }
 }

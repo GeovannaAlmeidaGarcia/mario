@@ -1,100 +1,73 @@
-import { useState } from "react";
-import { locais } from "../data/locais";
-import { useGeolocation } from "../hooks/useGeolocation";
-import Pista from "../components/Pista";
-import Premio from "../components/Premio";
-import Camera from "../components/Camera";
-import Mapa from "../components/Mapa";
-// 📏 Função de distância (GPS)
-function calcularDistancia(lat1, lon1, lat2, lon2) {
-  const R = 6371;
-  const dLat = (lat2 - lat1) * (Math.PI / 180);
-  const dLon = (lon2 - lon1) * (Math.PI / 180);
+import { useMemo, useState } from "react"
+import questoes from "../../public/data/questoes.json"
+import GridIcones from "../components/GridIcones";
+import QuestionDialog from "../components/questionDialog";
+import "./Game.css"
 
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(lat1 * (Math.PI / 180)) *
-      Math.cos(lat2 * (Math.PI / 180)) *
-      Math.sin(dLon / 2) ** 2;
+export default function QuestoesTela(){
+    const [selecionado, setSelecionado] = useState(null);
+    const [trancadaIndex, setTrancadaIndex] = useState(0);
+    const [resolvidas, setResolvidas] = useState(() => new Set());
+    const total = questoes.length;
 
-  return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-}
+    const handleOpen = (q) => setSelecionado(q);
+    const handClose = () => setSelecionado(null);
 
-export default function Game() {
-  const posicao = useGeolocation();
+    const progress = useMemo(() => {
+        const solucao = resolvidas.size;
+        return {solucao, total, percent: Math.round((solucao / total) * 100)};
+    }, [resolvidas, total]);
 
-  const [indice, setIndice] = useState(0);
-  const [premios, setPremios] = useState([]);
+    const handleCorrect = (id) => {
+        setResolvidas((prev) => {
+            const next = new Set(prev);
+            next.add(id);
+            return next
+        });
+        const idx = questoes.findIndex((q) => q.id === id);
+        if (idx > -1 && idx < questoes.length -1) {
+            setTrancadaIndex((prev) => Math.max(prev, idx +1))
+        }
+    };
 
-  const localAtual = locais[indice];
-
-  // 🔄 Carregando GPS
-  if (!posicao) {
-    return <p>📍 Pegando sua localização...</p>;
-  }
-
-  // 🏁 Final do jogo
-  if (indice >= locais.length) {
     return (
-      <div style={{ textAlign: "center" }}>
-        <h1>🎉 Parabéns!</h1>
-        <p>Você encontrou todos os prêmios!</p>
-        <p>Total coletado: {premios.length} 🍄</p>
-      </div>
-    );
-  }
+        <>
+            <main className="questoes">
+                <header className="q-header">
+                    <h1 className="q-title">Caça ao Tesouro</h1>
+                    <p className="q-subtitle">Clique no ícone para responder a pergunta</p>
+                </header>
 
-  // 📏 Distância até o local atual
-  const distancia = calcularDistancia(
-    posicao.lat,
-    posicao.lng,
-    localAtual.latitude,
-    localAtual.longitude
-  );
+                <section className="progress">
+                        <div className="progress-track">
+                            <div
+                            className="progress-bar"
+                            style={{ width: `${progress.percent}%` }}
+                            ></div>
+                        </div>
 
-  const chegou = distancia < 0.05; // 50 metros
+                        <span className="progress-label">
+                            {progress.solucao}/{progress.total}
+                        </span>
+                </section>
+                <GridIcones
+                    questions = {questoes}
+                    onOpen = {handleOpen}
+                    modalOpen = {Boolean(selecionado)}
+                    trancadaIndex = {trancadaIndex}
+                    resolvidas = {resolvidas}
+                />
 
-  // 🍄 Coletar prêmio
-  function coletar() {
-    setPremios([...premios, "🍄"]);
-    setIndice(indice + 1);
-  }
-
-  return (
-    <div style={{ padding: "20px" }}>
-      <h1>🎮 Caça ao Tesouro</h1>
-
-      {/* 🧩 Pista */}
-      <Pista texto={localAtual.pista} />
-
-      {/* 🗺️ Mapa */}
-      <Mapa posicao={posicao} locais={[localAtual]} />
-
-      {/* 📏 Distância */}
-      <p>
-        📍 Distância até o local:{" "}
-        <strong>{(distancia * 1000).toFixed(0)} metros</strong>
-      </p>
-
-      {/* 📊 Progresso */}
-      <p>
-        🏆 Progresso: {premios.length} / {locais.length}
-      </p>
-
-      {/* 🎯 Se chegou */}
-      {chegou ? (
-        <div style={{ marginTop: "20px" }}>
-          <h2>🎉 Você encontrou o local!</h2>
-
-          {/* 📸 Câmera */}
-          <Camera />
-
-          {/* 🍄 Prêmio */}
-          <Premio onColetar={coletar} />
-        </div>
-      ) : (
-        <p>🚶 Vá até o local para desbloquear o prêmio</p>
-      )}
-    </div>
-  );
+                {selecionado && (
+                    <QuestionDialog
+                        questoes = {selecionado}
+                        index = {questoes.findIndex((q) => q.id === selecionado.id)}
+                        total = {total}
+                        onClose = { handClose}
+                        onCorrect = {handleCorrect}
+                    />
+                )}
+            </main>
+        </>
+    )
 }
