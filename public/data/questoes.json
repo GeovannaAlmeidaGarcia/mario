@@ -5,7 +5,13 @@
     "prompt": "Qual é o nome do personagem principal do jogo?",
     "correto": ["Mario", "mario"],
     "dica": "Ele usa roupa vermelha e bigode",
-    "icon": "chick.png"
+    "icon": "chick.png",
+
+    "top": "20%",
+    "left": "63%",
+
+    "pista": "A"
+
   },
   {
     "id": "q2",
@@ -13,7 +19,12 @@
     "prompt": "Quem é o irmão do Mario?",
     "correto": ["Luigi", "luigi"],
     "dica": "Ele usa roupa verde",
-    "icon": "chick.png"
+    "icon": "chick.png",
+
+    "top": "8%",
+    "left": "62%",
+
+    "pista": "VENTURA"
   },
   {
     "id": "q3",
@@ -21,7 +32,12 @@
     "prompt": "Qual é o nome da princesa que o Mario sempre salva?",
     "correto": ["Peach", "Princesa Peach", "peach"],
     "dica": "Ela usa vestido rosa",
-    "icon": "chick.png"
+    "icon": "chick.png",
+
+    "top": "35%",
+    "left": "72%",
+
+    "pista": "FINAL"
   },
   {
     "id": "q4",
@@ -29,7 +45,12 @@
     "prompt": "Qual é o nome do vilão principal do jogo?",
     "correto": ["Bowser", "bowser"],
     "dica": "Ele parece uma tartaruga gigante",
-    "icon": "chick.png"
+    "icon": "chick.png",
+
+    "top": "58%",
+    "left": "58%",
+
+    "pista": "DO"
   },
   {
     "id": "q5",
@@ -37,6 +58,11 @@
     "prompt": "O que o Mario pega para crescer de tamanho?",
     "correto": ["Cogumelo", "cogumelo", "mushroom"],
     "dica": "É vermelho com bolinhas brancas",
-    "icon": "chick.png"
+    "icon": "chick.png",
+
+    "top": "75%",
+    "left": "62%",
+
+    "pista": "TESOURO"
   }
 ]
