@@ -1,19 +1,23 @@
 import { useEffect, useMemo, useState } from "react";
-import questoes from "../../public/data/questoes.json"
+import questoes from "../../public/data/questoes.json";
 import QuestionDialog from "../components/QuestionDialog";
 import Mapa from "../components/Mapa";
 import Inventario from "../components/Inventario";
 
 import "./Game.css";
 
+// Tela principal das questões do mapa
 export default function QuestoesTela() {
 
+    // Guarda a questão atualmente selecionada
     const [selecionado, setSelecionado] =
         useState(null);
 
+    // Controla até qual questão esta desbloqueada
     const [trancadaIndex, setTrancadaIndex] =
         useState(0);
 
+    // Salva as questões resolvidas no localStorage
     const [resolvidas, setResolvidas] =
         useState(() => {
 
@@ -26,6 +30,7 @@ export default function QuestoesTela() {
 
         });
 
+    // Estado das pistas usadas no drag drop
     const [pistas, setPistas] = useState([
         "A",
         "DO",
@@ -34,6 +39,7 @@ export default function QuestoesTela() {
         "FINAL"
     ]);
 
+    // Ordem correta das pistas
     const ordemCorreta = [
         "A",
         "VENTURA",
@@ -42,10 +48,12 @@ export default function QuestoesTela() {
         "FINAL"
     ];
 
+    // Verifica se o enigma foi resolvido
     const enigmaResolvido =
         JSON.stringify(pistas) ===
         JSON.stringify(ordemCorreta);
 
+    // Atualiza o localStorage sempre que resolver questões
     useEffect(() => {
 
         localStorage.setItem(
@@ -55,14 +63,18 @@ export default function QuestoesTela() {
 
     }, [resolvidas]);
 
+    // Total de questões existentes
     const total = questoes.length;
 
+    // Abre o modal da questão
     const handleOpen = (q) =>
         setSelecionado(q);
 
+    // Fecha o modal
     const handClose = () =>
         setSelecionado(null);
 
+    // Calcula o progresso do jogador
     const progress = useMemo(() => {
 
         const solucao =
@@ -71,6 +83,8 @@ export default function QuestoesTela() {
         return {
             solucao,
             total,
+
+            // Percentual concluido
             percent: Math.round(
                 (solucao / total) * 100
             )
@@ -78,6 +92,7 @@ export default function QuestoesTela() {
 
     }, [resolvidas, total]);
 
+    // Libera novas questões depois acertar uma resposta
     const handleCorrect = (id) => {
 
         setResolvidas((prev) => {
@@ -90,10 +105,12 @@ export default function QuestoesTela() {
 
         });
 
+        // Descobre índice da questão atual
         const idx = questoes.findIndex(
             (q) => q.id === id
         );
 
+        // Libera próxima questão
         if (
             idx > -1 &&
             idx < questoes.length - 1
@@ -123,6 +140,7 @@ export default function QuestoesTela() {
 
             </header>
 
+            {/*barra de progresso */}
             <section className="progress">
 
                 <div className="progress-track">
@@ -146,6 +164,7 @@ export default function QuestoesTela() {
 
             </section>
 
+            {/*componente do mapa */}
             <Mapa
                 pontos={questoes}
                 onOpen={handleOpen}
@@ -153,17 +172,20 @@ export default function QuestoesTela() {
                 trancadaIndex={trancadaIndex}
             />
 
+            {/* parte inventário */}
             <section className="inventario">
 
                 <h2 className="inventario-title">
                     Inventário de Pistas
                 </h2>
 
+                {/* Drag drop das pistas */}
                 <Inventario
                     pistas={pistas}
                     setPistas={setPistas}
                 />
 
+                {/* Resultado do enigma */}
                 <div className="resultado-enigma">
 
                     {enigmaResolvido ? (
@@ -185,6 +207,7 @@ export default function QuestoesTela() {
 
             </section>
 
+            {/* Modal da questão */}
             {selecionado && (
 
                 <QuestionDialog
@@ -200,6 +223,7 @@ export default function QuestoesTela() {
 
             )}
 
+            {/*final do jogo */}
             {progress.solucao === total &&
                 enigmaResolvido && (
 
